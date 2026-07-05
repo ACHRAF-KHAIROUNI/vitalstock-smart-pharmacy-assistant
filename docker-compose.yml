@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # --- BASE DE DONNÉES MYSQL ---
+  pharmacy-db:
+    image: mysql:8.0
+    container_name: pharmacy-mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-pharmacy_db}
+      MYSQL_USER: ${MYSQL_USER:-pharmacy_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-pharmacy_password}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./pharmacy_backend/mysql_init:/docker-entrypoint-initdb.d
+    networks:
+      - pharmacy-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # --- BACKEND SPRING BOOT ---
+  pharmacy-backend:
+    build: ./pharmacy_backend
+    container_name: pharmacy-spring-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=${SPRING_DATASOURCE_URL:-jdbc:mysql://pharmacy-db:3306/pharmacy_db?allowPublicKeyRetrieval=true&useSSL=false}
+      - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME:-pharmacy_user}
+      - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD:-pharmacy_password}
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=${SPRING_JPA_HIBERNATE_DDL_AUTO:-update}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-*}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.0-flash}
+    volumes:
+      - pharmacy_images:/app/uploads
+    depends_on:
+      pharmacy-db:
+        condition: service_healthy
+    networks:
+      - pharmacy-network
+
+volumes:
+  mysql_data:
+  pharmacy_images:
+
+networks:
+  pharmacy-network:
+    driver: bridge
