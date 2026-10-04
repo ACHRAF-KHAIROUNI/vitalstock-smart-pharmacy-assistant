@@ -1,154 +1,225 @@
-# VitalStock — Système de Gestion de Pharmacie
+# VitalStock — Assistant Intelligent de Pharmacie & Système de Gestion Officinale
 
-> **Projet Académique** — Application web complète de gestion d'une officine pharmaceutique développée dans le cadre d'un projet universitaire.
+<p align="center">
+  <img src="./main.png" alt="VitalStock - Interface de Caisse et Gestion de Pharmacie" width="100%" style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);" />
+</p>
 
----
-
-## Table des Matières
-
-- [Présentation](#présentation)
-- [Architecture du Projet](#architecture-du-projet)
-- [Technologies Utilisées](#technologies-utilisées)
-- [Schéma de la Base de Données](#schéma-de-la-base-de-données)
-- [Diagramme de Classes](#diagramme-de-classes)
-- [Diagramme d'Architecture](#diagramme-darchitecture)
-- [Fonctionnalités](#fonctionnalités)
-- [Prérequis](#prérequis)
-- [Installation et Démarrage](#installation-et-démarrage)
-- [Variables d'Environnement](#variables-denvironnement)
-- [Structure des Fichiers](#structure-des-fichiers)
-- [API REST Endpoints](#api-rest-endpoints)
-- [Sécurité et Contrôle d'Accès](#sécurité-et-contrôle-daccès)
+<p align="center">
+  <a href="https://youtu.be/ck6D08WXZIU"><img src="https://img.shields.io/badge/YouTube-Regarder_la_D%C3%A9mo-red?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube Demo" /></a>
+  <a href="https://github.com/ACHRAF-KHAIROUNI/vitalstock-smart-pharmacy-assistant"><img src="https://img.shields.io/badge/GitHub-Repo-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo" /></a>
+  <img src="https://img.shields.io/badge/Java-21_LTS-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21" />
+  <img src="https://img.shields.io/badge/Spring_Boot-3.3.0-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot 3" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL 8" />
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose" />
+  <img src="https://img.shields.io/badge/Google_Gemini-IA_M%C3%A9dicale-8E75C2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini AI" />
+</p>
 
 ---
 
-## Présentation
+## 📺 Démonstration Vidéo
 
-**VitalStock** est une application full-stack de gestion pharmaceutique permettant :
+Découvrez **VitalStock** en action à travers une présentation vidéo complète illustrant le parcours client, l'assistant médical IA, la gestion des stocks, la caisse enregistreuse et le tableau de bord analytique :
 
-- La gestion complète du catalogue de médicaments (CRUD avec images)
-- Le suivi du stock en temps réel avec alertes de seuil critique
-- L'enregistrement et l'historique des ventes (caisse)
-- Un tableau de bord analytique avec graphiques de performance
-- Un catalogue public client avec assistant IA médical intégré (Google Gemini)
-- Un système d'authentification basé sur les rôles (RBAC)
+<p align="center">
+  <a href="https://youtu.be/ck6D08WXZIU" target="_blank">
+    <img src="https://img.youtube.com/vi/ck6D08WXZIU/maxresdefault.jpg" alt="Démonstration Vidéo VitalStock" width="85%" style="border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);" />
+  </a>
+</p>
+
+<p align="center">
+  ▶️ <strong><a href="https://youtu.be/ck6D08WXZIU" target="_blank">Cliquez ici pour visionner la démonstration sur YouTube (1080p HD)</a></strong>
+</p>
 
 ---
 
-## Architecture du Projet
+## Sommaire
 
-Le projet suit une architecture **3-tiers** classique :
+- [Présentation Générale](#-présentation-générale)
+- [Fonctionnalités Clés](#-fonctionnalités-clés)
+- [Architecture du Système](#-architecture-du-système)
+- [Technologies Utilisées](#-technologies-utilisées)
+- [Schéma de la Base de Données](#-schéma-de-la-base-de-données)
+- [Diagramme de Classes](#-diagramme-de-classes)
+- [Diagramme d'Architecture et Flux](#-diagramme-darchitecture-et-flux)
+- [Matrice des Droits et Sécurité (RBAC)](#-matrice-des-droits-et-sécurité-rbac)
+- [API REST Endpoints](#-api-rest-endpoints)
+- [Prérequis](#-prérequis)
+- [Installation et Démarrage Rapide](#-installation-et-démarrage-rapide)
+- [Guide de Démarrage Débutant (Pas à Pas)](#-guide-de-démarrage-débutant-pas-à-pas)
+- [Variables d'Environnement](#-variables-denvironnement)
+- [Structure du Projet](#-structure-du-projet)
+- [Auteur & Contact](#-auteur--contact)
+- [Licence](#-licence)
+
+---
+
+## 🌟 Présentation Générale
+
+**VitalStock** est une solution logicielle moderne et complète dédiée à la gestion d'une officine pharmaceutique. Conçue selon les standards de l'industrie logicielle, l'application allie la robustesse d'un backend **Java 21 / Spring Boot 3** à la fluidité et l'élégance d'une interface **React 19 / TypeScript / Tailwind CSS 4**, le tout renforcé par un **Assistant Médical IA** propulsé par les modèles Google Gemini.
+
+### Objectifs Principaux :
+1. **Optimisation des flux de vente** : Caisse tactile rapide, gestion du panier avec calcul automatique HT/TTC/TVA et impression instantanée de tickets de caisse.
+2. **Gestion rigoureuse du stock** : Alertes de stock critique, suivi des dates de péremption par lot et traçabilité complète des mouvements (entrées, sorties, ajustements).
+3. **Assistance intelligente aux patients** : Vitrine interactive intégrant un agent conversationnel médical pour renseigner sur les disponibilités et prodiguer des conseils de santé préventifs.
+4. **Pilotage stratégique** : Métriques en temps réel, chiffre d'affaires, panier moyen et suivi de performance.
+
+---
+
+## 🚀 Fonctionnalités Clés
+
+### 🌐 1. Vitrine Publique & Assistant IA (Espace Client)
+- **Catalogue en ligne transparent** : Recherche instantanée par nom, molécule, code-barres ou catégorie avec statut de disponibilité (*En stock*, *Rupture*).
+- **Assistant Médical IA Intégré (Google Gemini)** :
+  - Conseils d'usage et posologies générales.
+  - Vérification en direct des stocks réels de l'officine grâce à l'enrichissement contextuel sécurisé via le backend.
+  - Recommandation d'orientation vers un praticien de santé en cas de symptômes sévères.
+- **Accès sécurisé pour le personnel** : Lien direct et discret vers le portail d'administration et de vente.
+
+### 💳 2. Caisse Enregistreuse & Facturation (Point de Vente)
+- Interface de vente ergonomique avec recherche rapide et filtrage par catégorie.
+- Panier dynamique : modification des quantités, suppression, calcul automatique du sous-total HT, TVA (20%) et total TTC.
+- Gestion des patients : vente anonyme ou enregistrement nominatif avec détails d'ordonnance.
+- **Impression thermique / facture A4** : Module d'impression stylisé intégré respectant les standards comptables.
+
+### 📦 3. Gestion Avancée du Stock & Péremptions
+- Fiches produits complètes : nom, catégorie, code-barres, prix d'achat/vente, quantité en stock, seuil d'alerte minimal, date de péremption et photo.
+- **Gestion fine par lot** : Possibilité d'avoir plusieurs lots d'un même produit avec des dates d'expiration distinctes.
+- **Journal de traçabilité** : Historique inaltérable de chaque mouvement de stock (Entrée fournisseur, Vente en caisse, Ajustement d'inventaire).
+
+### 📊 4. Tableau de Bord Analytique
+- Chiffre d'affaires global et quotidien.
+- Panier moyen et volume de transactions.
+- Indicateurs d'alerte visuels pour les ruptures de stock imminentes et produits approchant de la péremption.
+
+### 👥 5. Administration & Contrôle d'Accès (RBAC)
+- Gestion multi-utilisateurs avec rôles hiérarchisés :
+  - **ADMIN** : Contrôle total (produits, stock, caisse, statistiques, gestion des comptes).
+  - **MANAGER** : Gestion opérationnelle (catalogue, stocks, réapprovisionnement, statistiques, caisse).
+  - **SELLER (Vendeur)** : Caisse, encaissement, consultation du catalogue et historique des ventes.
+- Authentification par jeton UUID de session sécurisé.
+
+---
+
+## 🏛️ Architecture du Système
+
+Le projet repose sur une architecture **3-tiers conteneurisée**, assurant scalabilité, isolation et maintenabilité :
 
 ```
-┌─────────────────────────────────────────────────────┐
-│                    CLIENT (Navigateur)               │
-│         React 19 + TypeScript + Tailwind CSS         │
-└──────────────────────┬──────────────────────────────┘
-                       │ HTTP / REST API (JSON)
-┌──────────────────────▼──────────────────────────────┐
-│               BACKEND (Serveur d'Application)        │
-│          Spring Boot 3.x + Java 21 + JPA/Hibernate   │
-│         Authentification par Token UUID (Session)     │
-└──────────────────────┬──────────────────────────────┘
-                       │ JDBC / MySQL Connector
-┌──────────────────────▼──────────────────────────────┐
-│             BASE DE DONNÉES (Persistance)            │
-│                    MySQL 8.0                         │
-│              Docker Volume Persistant                │
-└─────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────┐
+│                          NAVIGATEUR CLIENT                             │
+│       React 19 + TypeScript + Vite + Tailwind CSS 4 + Lucide Icons     │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │ Requêtes HTTP REST / JSON
+                                    │ (Header: Authorization: Bearer <UUID>)
+┌───────────────────────────────────▼────────────────────────────────────┐
+│                    SERVEUR D'APPLICATION (Spring Boot 3.3)             │
+│  ┌───────────────────────┐ ┌──────────────────────┐ ┌───────────────┐  │
+│  │ SecurityInterceptor   │ │ SessionManager       │ │ Controllers   │  │
+│  │ (Validation RBAC)     │ │ (Tokens UUID Mémoire)│ │ REST          │  │
+│  └───────────────────────┘ └──────────────────────┘ └───────┬───────┘  │
+│  ┌───────────────────────┐ ┌──────────────────────┐         │          │
+│  │ ChatController (Proxy)│ │ FileStorageService   │         │          │
+│  │ Context-Enriched AI   │ │ (Upload d'images)    │         ▼          │
+│  └───────────┬───────────┘ └──────────┬───────────┘ ┌───────────────┐  │
+│              │                        │             │ JPA / Service │  │
+└──────────────┼────────────────────────┼─────────────┼───────┬───────┘──┘
+               │ HTTPS (Clé API secrète)│ Volume Disque       │ JDBC
+               ▼                        ▼                     ▼
+┌─────────────────────────┐  ┌────────────────────┐  ┌───────────────────┐
+│    Google Gemini API    │  │  uploads/images/   │  │  MySQL 8.0 Engine │
+│  (Modèle IA Générative) │  │  (Images Produits) │  │   (pharmacy_db)   │
+└─────────────────────────┘  └────────────────────┘  └───────────────────┘
 ```
 
 ---
 
-## Technologies Utilisées
+## 🛠️ Technologies Utilisées
 
-| Couche        | Technologie                         | Version   |
-|---------------|-------------------------------------|-----------|
-| **Frontend**  | React                               | 19.x      |
-| **Frontend**  | TypeScript                          | 5.x       |
-| **Frontend**  | Vite (Build Tool)                   | 8.x       |
-| **Frontend**  | Tailwind CSS                        | 4.x       |
-| **Frontend**  | Recharts (Graphiques)               | 2.x       |
-| **Frontend**  | Lucide React (Icônes)               | latest    |
-| **Frontend**  | Axios (HTTP Client)                 | latest    |
-| **Backend**   | Java                                | 21 (LTS)  |
-| **Backend**   | Spring Boot                         | 3.x       |
-| **Backend**   | Spring Data JPA / Hibernate         | 6.x       |
-| **Backend**   | Lombok                              | latest    |
-| **Backend**   | Maven                               | 3.9.x     |
-| **BDD**       | MySQL                               | 8.0       |
-| **Infra**     | Docker & Docker Compose             | latest    |
-| **IA**        | Google Gemini API                   | v1beta    |
+| Domaine | Technologie | Rôle & Description |
+|---|---|---|
+| **Backend** | **Java 21 (LTS)** | Langage moderne bénéficiant des dernières optimisations de la JVM |
+| **Backend** | **Spring Boot 3.3.0** | Framework d'entreprise pour la création de l'API REST robuste |
+| **Backend** | **Spring Data JPA / Hibernate 6** | ORM pour le mapping objet-relationnel et la persistance |
+| **Backend** | **Spring Validation & Lombok** | Validation déclarative des DTOs et simplification du code |
+| **Frontend** | **React 19.2** | Bibliothèque UI réactive de dernière génération |
+| **Frontend** | **TypeScript 6.0** | Typage statique garantissant la sûreté et la maintenabilité du code |
+| **Frontend** | **Vite 8.1** | Outil de build ultra-rapide et serveur de développement HMR |
+| **Frontend** | **Tailwind CSS 4.3** | Moteur de styles utilitaire moderne haute performance |
+| **Frontend** | **Lucide React** | Jeu complet d'icônes vectorielles épurées |
+| **Frontend** | **Axios** | Client HTTP pour la communication asynchrone avec l'API REST |
+| **Base de Données** | **MySQL 8.0** | SGBD relationnel avec contraintes d'intégrité strictes |
+| **Intelligence Artificielle** | **Google Gemini API** | Modèle LLM (`gemini-3.1-flash-lite` / `gemini-2.0-flash`) avec injection de contexte métier |
+| **Conteneurisation** | **Docker & Docker Compose** | Orchestration multi-conteneurs pour déploiement reproductible |
 
 ---
 
-## Schéma de la Base de Données
+## 🗄️ Schéma de la Base de Données
 
-### Tables
+```mermaid
+erDiagram
+    CATEGORIES ||--o{ PRODUCTS : "classe"
+    PRODUCTS ||--o{ SALE_ITEMS : "est vendu dans"
+    SALES ||--|{ SALE_ITEMS : "comporte"
+    PRODUCTS ||--o{ STOCK_MOVEMENTS : "subit"
 
-#### `categories`
-| Colonne       | Type         | Contraintes                |
-|---------------|--------------|----------------------------|
-| `id`          | BIGINT (PK)  | AUTO_INCREMENT             |
-| `name`        | VARCHAR(255) | NOT NULL, UNIQUE           |
-| `description` | VARCHAR(255) | NULLABLE                   |
+    CATEGORIES {
+        bigint id PK
+        varchar name UK
+        varchar description
+    }
 
-#### `products`
-| Colonne          | Type         | Contraintes                          |
-|------------------|--------------|--------------------------------------|
-| `id`             | BIGINT (PK)  | AUTO_INCREMENT                       |
-| `name`           | VARCHAR(255) | NOT NULL                             |
-| `description`    | TEXT         | NULLABLE                             |
-| `barcode`        | VARCHAR(255) | NOT NULL                             |
-| `price`          | DECIMAL      | NOT NULL, > 0                        |
-| `stock_quantity` | INT          | NOT NULL, >= 0                       |
-| `min_stock_alert`| INT          | NOT NULL, >= 0                       |
-| `expiry_date`    | DATE         | NOT NULL                             |
-| `image_url`      | VARCHAR(255) | NULLABLE                             |
-| `category_id`    | BIGINT (FK)  | NOT NULL → `categories.id`           |
+    PRODUCTS {
+        bigint id PK
+        varchar name
+        text description
+        varchar barcode
+        decimal price
+        int stock_quantity
+        int min_stock_alert
+        date expiry_date
+        varchar image_url
+        bigint category_id FK
+    }
 
-> **Contrainte unique** : (`barcode`, `expiry_date`) — un même code-barres peut exister avec des dates de péremption différentes (lots distincts).
+    SALES {
+        bigint id PK
+        datetime sale_date
+        varchar client_name
+        text prescription_details
+        decimal total_amount
+    }
 
-#### `sales`
-| Colonne               | Type         | Contraintes        |
-|------------------------|--------------|--------------------|
-| `id`                   | BIGINT (PK)  | AUTO_INCREMENT     |
-| `sale_date`            | DATETIME     | NOT NULL           |
-| `client_name`          | VARCHAR(255) | NULLABLE           |
-| `prescription_details` | TEXT         | NULLABLE           |
-| `total_amount`         | DECIMAL      | NOT NULL           |
+    SALE_ITEMS {
+        bigint id PK
+        bigint sale_id FK
+        bigint product_id FK
+        int quantity
+        decimal unit_price
+    }
 
-#### `sale_items`
-| Colonne      | Type         | Contraintes                |
-|--------------|--------------|----------------------------|
-| `id`         | BIGINT (PK)  | AUTO_INCREMENT             |
-| `sale_id`    | BIGINT (FK)  | NOT NULL → `sales.id`      |
-| `product_id` | BIGINT (FK)  | NOT NULL → `products.id`   |
-| `quantity`   | INT          | NOT NULL                   |
-| `unit_price` | DECIMAL      | NOT NULL                   |
+    STOCK_MOVEMENTS {
+        bigint id PK
+        bigint product_id FK
+        varchar type
+        int quantity
+        varchar description
+        datetime movement_date
+    }
 
-#### `stock_movements`
-| Colonne         | Type         | Contraintes                |
-|-----------------|--------------|----------------------------|
-| `id`            | BIGINT (PK)  | AUTO_INCREMENT             |
-| `product_id`    | BIGINT (FK)  | NOT NULL → `products.id`   |
-| `type`          | VARCHAR(255) | NOT NULL (ENTREE/SORTIE/AJUSTEMENT) |
-| `quantity`      | INT          | NOT NULL                   |
-| `description`   | VARCHAR(255) | NULLABLE                   |
-| `movement_date` | DATETIME     | NOT NULL                   |
-
-#### `users`
-| Colonne     | Type         | Contraintes                          |
-|-------------|--------------|--------------------------------------|
-| `id`        | BIGINT (PK)  | AUTO_INCREMENT                       |
-| `username`  | VARCHAR(255) | NOT NULL, UNIQUE                     |
-| `password`  | VARCHAR(255) | NOT NULL                             |
-| `full_name` | VARCHAR(255) | NOT NULL                             |
-| `role`      | VARCHAR(255) | NOT NULL (ADMIN / MANAGER / SELLER)  |
+    USERS {
+        bigint id PK
+        varchar username UK
+        varchar password
+        varchar full_name
+        varchar role
+    }
+```
 
 ---
 
-## Diagramme de Classes
+## 📐 Diagramme de Classes
 
 ```mermaid
 classDiagram
@@ -207,350 +278,299 @@ classDiagram
     }
 
     Category "1" --> "*" Product : contient
-    Product "1" --> "*" SaleItem : vendu dans
-    Product "1" --> "*" StockMovement : suivi par
-    Sale "1" --> "*" SaleItem : composée de
+    Product "1" --> "*" SaleItem : présent dans
+    Product "1" --> "*" StockMovement : tracé par
+    Sale "1" --> "*" SaleItem : détaille
 ```
 
 ---
 
-## Diagramme d'Architecture
+## 🔄 Diagramme d'Architecture et Flux
 
 ```mermaid
-graph TB
-    subgraph Client["🖥️ Navigateur Web"]
-        A[React SPA<br/>TypeScript + Tailwind]
-        B[Assistant IA<br/>Google Gemini API]
-    end
+sequenceDiagram
+    autonumber
+    actor Patient as Patient / Client
+    actor Pharmacien as Pharmacien / Vendeur
+    participant Web as React 19 Frontend
+    participant API as Spring Boot Backend
+    participant Gemini as Google Gemini AI
+    participant DB as MySQL 8.0
 
-    subgraph Docker["🐳 Docker Compose"]
-        subgraph Backend["Spring Boot Container"]
-            C[REST Controllers]
-            D[JPA Repositories]
-            E[Security Interceptor]
-            F[Session Manager]
-            G[File Storage Service]
-        end
-        subgraph DB["MySQL Container"]
-            H[(pharmacy_db)]
-        end
-    end
+    %% Flux Assistant IA
+    Note over Patient, Gemini: Interaction avec l'Assistant Médical IA
+    Patient->>Web: Pose une question médicale / demande un stock
+    Web->>API: POST /api/chat { message }
+    API->>DB: Récupère les catégories et stocks actuels
+    DB-->>API: Données catalogue en temps réel
+    API->>Gemini: Envoie le prompt système + contexte officine + message
+    Gemini-->>API: Réponse médicale et disponibilité
+    API-->>Web: Renvoie la réponse formatée
+    Web-->>Patient: Affichage interactif dans la bulle de chat
 
-    A -->|HTTP REST| C
-    B -->|HTTPS| I[Google Gemini API]
-    C --> E
-    E --> F
-    C --> D
-    D -->|JDBC| H
-    C --> G
-    G -->|Filesystem| J[uploads/images/]
+    %% Flux Caisse
+    Note over Pharmacien, DB: Processus d'Encaissement en Caisse
+    Pharmacien->>Web: Scan/Sélectionne les médicaments
+    Pharmacien->>Web: Valide le panier & informations patient
+    Web->>API: POST /api/sales (Token Bearer)
+    API->>API: Vérifie la session & rôle utilisateur
+    API->>DB: Décrémente le stock produit
+    API->>DB: Enregistre le StockMovement (SORTIE)
+    API->>DB: Insère la vente et les SaleItems
+    DB-->>API: Confirmation transactionnelle
+    API-->>Web: Vente validée avec ID
+    Web->>Pharmacien: Génération et impression du ticket de caisse
 ```
 
 ---
 
-## Fonctionnalités
+## 🔒 Matrice des Droits et Sécurité (RBAC)
 
-### Page Publique (Clients)
-- Vitrine de la pharmacie avec informations de contact
-- Catalogue de médicaments consultable (recherche, filtres par catégorie)
-- Affichage simplifié (disponibilité En Stock / Rupture, prix public TTC)
-- **Assistant Médical IA** (Google Gemini) pour questions de santé et recherche de produits
+L'application implémente un contrôle d'accès basé sur les rôles (**Role-Based Access Control**) vérifié à chaque requête via un intercepteur Spring Boot (`SecurityInterceptor`).
 
-### Espace Authentifié (Personnel)
-
-| Fonctionnalité                | SELLER | MANAGER | ADMIN |
-|-------------------------------|:------:|:-------:|:-----:|
-| Tableau de bord analytique    |   ✗    |    ✓    |   ✓   |
-| Catalogue produits (lecture)  |   ✓    |    ✓    |   ✓   |
-| Catalogue produits (CRUD)     |   ✗    |    ✓    |   ✓   |
-| Gestion de stock              |   ✗    |    ✓    |   ✓   |
-| Caisse / Ventes               |   ✓    |    ✓    |   ✓   |
-| Historique des ventes         |   ✓    |    ✓    |   ✓   |
-| Gestion des utilisateurs      |   ✗    |    ✗    |   ✓   |
+| Fonctionnalité / Module | Public | SELLER (Vendeur) | MANAGER | ADMIN |
+|---|:---:|:---:|:---:|:---:|
+| Consultation de la vitrine et produits | ✅ | ✅ | ✅ | ✅ |
+| Assistant Médical IA (Chat) | ✅ | ✅ | ✅ | ✅ |
+| Caisse & Enregistrement des ventes | ❌ | ✅ | ✅ | ✅ |
+| Consultation de l'historique des ventes | ❌ | ✅ | ✅ | ✅ |
+| Réimpression des factures de vente | ❌ | ✅ | ✅ | ✅ |
+| Gestion des produits (Création, Édition, Suppression) | ❌ | ❌ | ✅ | ✅ |
+| Gestion des catégories | ❌ | ❌ | ✅ | ✅ |
+| Gestion des stocks & réapprovisionnement | ❌ | ❌ | ✅ | ✅ |
+| Consultation de la traçabilité des mouvements | ❌ | ❌ | ✅ | ✅ |
+| Tableau de bord analytique et statistiques financières | ❌ | ❌ | ✅ | ✅ |
+| Gestion des comptes utilisateurs (CRUD utilisateurs) | ❌ | ❌ | ❌ | ✅ |
 
 ---
 
-## Prérequis
+## 🔌 API REST Endpoints
 
-- **Docker Desktop** (inclut Docker Compose)
-- **Node.js** 18+ et **npm** (pour le développement frontend)
-- **Java 21** (pour le développement backend sans Docker)
-- **Clé API Google Gemini** (pour l'assistant IA médical)
+### 🔐 Authentification
+| Méthode | Endpoint | Description | Accès requis |
+|---|---|---|---|
+| `POST` | `/api/auth/login` | Connexion utilisateur (retourne un token UUID) | Public |
+| `POST` | `/api/auth/logout` | Déconnexion et invalidation du token | Authentifié |
+
+### 🤖 Assistant IA & Santé
+| Méthode | Endpoint | Description | Accès requis |
+|---|---|---|---|
+| `POST` | `/api/chat` | Proxy IA Gemini enrichi avec l'inventaire en direct | Public |
+| `GET` | `/api/health` | Vérification de la disponibilité de l'API | Public |
+
+### 💊 Produits & Médicaments
+| Méthode | Endpoint | Description | Accès requis |
+|---|---|---|---|
+| `GET` | `/api/products` | Lister tous les produits du catalogue | Public |
+| `GET` | `/api/products/{id}` | Consulter la fiche détaillée d'un médicament | Public |
+| `POST` | `/api/products` | Créer un médicament (avec image multipart) | MANAGER, ADMIN |
+| `PUT` | `/api/products/{id}` | Mettre à jour les informations d'un médicament | MANAGER, ADMIN |
+| `DELETE` | `/api/products/{id}` | Supprimer un médicament du catalogue | MANAGER, ADMIN |
+
+### 🏷️ Catégories
+| Méthode | Endpoint | Description | Accès requis |
+|---|---|---|---|
+| `GET` | `/api/categories` | Lister toutes les familles de médicaments | Public |
+| `POST` | `/api/categories` | Ajouter une nouvelle catégorie | MANAGER, ADMIN |
+| `DELETE` | `/api/categories/{id}` | Supprimer une catégorie existante | MANAGER, ADMIN |
+
+### 🛒 Ventes & Caisse
+| Méthode | Endpoint | Description | Accès requis |
+|---|---|---|---|
+| `GET` | `/api/sales` | Historique exhaustif des ventes enregistrées | SELLER, MANAGER, ADMIN |
+| `POST` | `/api/sales` | Valider une vente, décrémenter le stock et créer les lignes | SELLER, MANAGER, ADMIN |
+
+### 📦 Mouvements de Stock
+| Méthode | Endpoint | Description | Accès requis |
+|---|---|---|---|
+| `GET` | `/api/stock-movements` | Consulter le journal de traçabilité des mouvements | MANAGER, ADMIN |
+
+### 👤 Gestion des Utilisateurs
+| Méthode | Endpoint | Description | Accès requis |
+|---|---|---|---|
+| `GET` | `/api/users` | Lister les utilisateurs du système | ADMIN |
+| `POST` | `/api/users` | Créer un nouveau compte utilisateur | ADMIN |
+| `PUT` | `/api/users/{id}` | Mettre à jour un compte ou son rôle | ADMIN |
+| `DELETE` | `/api/users/{id}` | Désactiver / supprimer un compte | ADMIN |
 
 ---
 
-## Installation et Démarrage
+## 📋 Prérequis
 
-### 1. Cloner le dépôt
+Pour exécuter le projet dans des conditions optimales, assurez-vous d'avoir installé sur votre machine :
+
+- **Docker Desktop** (version 24+ recommandée avec Docker Compose).
+- **Git** pour cloner le dépôt.
+- *(Optionnel pour le développement hors conteneur)* :
+  - **Java 21 JDK**
+  - **Node.js 18+** et **npm**
+  - **MySQL Server 8.0**
+
+---
+
+## ⚡ Installation et Démarrage Rapide
+
+### 1. Cloner le Dépôt
 
 ```bash
 git clone https://github.com/ACHRAF-KHAIROUNI/vitalstock-smart-pharmacy-assistant.git
 cd vitalstock-smart-pharmacy-assistant
 ```
 
-### 2. Configurer les variables d'environnement
+### 2. Configurer l'Environnement
+
+Créez le fichier de configuration locale à partir de l'exemple :
 
 ```bash
-# Copier le fichier d'exemple à la racine
 cp .env.example .env
 ```
 
-Éditer le fichier `.env` à la racine de votre projet et renseigner votre clé API Gemini :
+Ouvrez `.env` et ajoutez votre clé API Google Gemini :
 ```env
-GEMINI_API_KEY=VOTRE_CLE_API_GEMINI
+GEMINI_API_KEY=AIzaSy...votre_cle_ici
 ```
+> *(Vous pouvez obtenir gratuitement une clé sur [Google AI Studio](https://aistudio.google.com/)).*
 
-### 3. Démarrage avec Docker Compose (Recommandé)
+### 3. Lancer l'Application via Docker Compose
 
 ```bash
-# Construire et démarrer tous les services
 docker-compose up --build -d
-
-# Vérifier que les conteneurs tournent
-docker-compose ps
 ```
 
-L'application sera accessible sur : **http://localhost:8080**
+### 4. Accéder à VitalStock
 
-### 4. Développement Frontend (mode séparé)
-
-```bash
-cd pharmacy_frontend
-npm install
-npm run dev
-```
-
-Le serveur de développement Vite démarre sur **http://localhost:5173**
-
-### 5. Build Frontend pour Production
-
-```bash
-cd pharmacy_frontend
-npm run build
-```
-
-Le build génère les fichiers dans `pharmacy_frontend/dist/`. Pour servir le frontend depuis Spring Boot, copier le contenu de `dist/` dans `pharmacy_backend/src/main/resources/static/`.
-
-### 6. Comptes de test par défaut
-
-| Rôle    | Identifiant | Mot de passe |
-|---------|-------------|--------------|
-| Admin   | `admin`     | `admin`      |
-| Manager | `manager`   | `manager`    |
-| Vendeur | `vendeur`   | `vendeur`    |
+Rendez-vous simplement dans votre navigateur sur :
+👉 **[http://localhost:8080](http://localhost:8080)**
 
 ---
 
-## Variables d'Environnement
+## 📖 Guide de Démarrage Débutant (Pas à Pas)
 
-### Variables du fichier `.env` racine (Docker / Backend)
+Ce guide est pensé pour les personnes souhaitant tester le projet de A à Z sans expérience préalable en ligne de commande :
 
-Toutes les configurations sont centralisées dans le fichier `.env` situé à la racine du projet :
+### Étape 1 : Télécharger et Démarrer Docker Desktop
+1. Téléchargez Docker Desktop gratuitement sur [docker.com](https://www.docker.com/products/docker-desktop/).
+2. Installez-le en suivant les invites à l'écran et redémarrez votre ordinateur si demandé.
+3. Lancez Docker Desktop. L'icône en bas à gauche doit être verte (**Engine running**).
 
-| Variable                       | Description                                | Défaut                          |
-|--------------------------------|--------------------------------------------|---------------------------------|
-| `MYSQL_ROOT_PASSWORD`          | Mot de passe root MySQL                    | `rootpassword`                  |
-| `MYSQL_DATABASE`               | Nom de la base de données                  | `pharmacy_db`                   |
-| `MYSQL_USER`                   | Utilisateur MySQL                          | `pharmacy_user`                 |
-| `MYSQL_PASSWORD`               | Mot de passe utilisateur MySQL             | `pharmacy_password`             |
-| `SPRING_DATASOURCE_URL`       | URL JDBC de connexion                      | `jdbc:mysql://pharmacy-db:3306/pharmacy_db` |
-| `SPRING_DATASOURCE_USERNAME`  | Utilisateur de connexion BDD               | `pharmacy_user`                 |
-| `SPRING_DATASOURCE_PASSWORD`  | Mot de passe connexion BDD                 | `pharmacy_password`             |
-| `SPRING_JPA_HIBERNATE_DDL_AUTO`| Stratégie de génération DDL               | `update`                        |
-| `CORS_ALLOWED_ORIGINS`        | Origines CORS autorisées (virgule)         | `*`                             |
-| `GEMINI_API_KEY`              | **Clé API Google Gemini (secrète)**        | *(obligatoire)*                 |
-| `GEMINI_MODEL`                | Modèle d'intelligence artificielle utilisé  | `gemini-3.1-flash-lite`         |
-
-> ⚠️ **Sécurité** : Les clés API et les identifiants de base de données ne doivent **jamais** être commités dans le dépôt Git. Le fichier `.env` racine est protégé et exclu via le fichier `.gitignore`.
-
----
-
-## Structure des Fichiers
-
-```
-vitalstock/
-├── docker-compose.yml              # Orchestration des conteneurs
-├── .env.example                    # Template variables d'env (backend/docker)
-├── .gitignore                      # Fichiers exclus de Git
-├── README.md                       # Documentation du projet
-│
-├── pharmacy_backend/               # API REST Spring Boot
-│   ├── Dockerfile                  # Build multi-stage Maven + JRE
-│   ├── pom.xml                     # Dépendances Maven
-│   └── src/main/
-│       ├── java/com/pharmacy/management/
-│       │   ├── ManagementApplication.java    # Point d'entrée Spring Boot
-│       │   ├── config/
-│       │   │   ├── CorsConfig.java           # Configuration CORS centralisée
-│       │   │   ├── DataLoader.java           # Données initiales (comptes de test)
-│       │   │   ├── SecurityInterceptor.java  # Intercepteur d'authentification RBAC
-│       │   │   ├── SessionManager.java       # Gestionnaire de sessions en mémoire
-│       │   │   └── WebConfig.java            # Configuration MVC (ressources statiques)
-│       │   ├── controller/
-│       │   │   ├── AuthController.java       # Login / Logout
-│       │   │   ├── CategoryController.java   # CRUD Catégories
-│       │   │   ├── ProductController.java    # CRUD Produits + upload images
-│       │   │   ├── SaleController.java       # Enregistrement des ventes
-│       │   │   ├── StockMovementController.java  # Historique des mouvements
-│       │   │   ├── UserController.java       # Gestion des utilisateurs
-│       │   │   └── HealthCheckController.java    # Vérification de santé API
-│       │   ├── model/                # Entités JPA
-│       │   ├── repository/           # Interfaces Spring Data JPA
-│       │   ├── service/              # Logique métier
-│       │   └── exception/            # Gestion des erreurs
-│       └── resources/
-│           └── application.properties  # Configuration Spring Boot
-│
-├── pharmacy_frontend/              # Interface utilisateur React
-│   ├── .env.example                # Template variables d'env (frontend)
-│   ├── package.json                # Dépendances Node.js
-│   ├── vite.config.ts              # Configuration Vite
-│   ├── tailwind.config.ts          # Configuration Tailwind CSS
-│   └── src/
-│       ├── App.tsx                 # Composant racine et routage
-│       ├── components/
-│       │   ├── LandingPage.tsx     # Page d'accueil publique
-│       │   ├── MedicalAI.tsx       # Assistant IA médical (Gemini)
-│       │   ├── BrowseProducts.tsx  # Catalogue produits (public/interne)
-│       │   ├── Dashboard.tsx       # Tableau de bord analytique
-│       │   ├── CatalogView.tsx     # Gestion du catalogue (CRUD)
-│       │   ├── InventoryTable.tsx  # Gestion des stocks
-│       │   ├── SalesPage.tsx       # Caisse et point de vente
-│       │   ├── SalesHistory.tsx    # Historique des ventes
-│       │   └── ...                 # Autres composants
-│       └── services/
-│           └── api.ts              # Client API Axios centralisé
-```
-
----
-
-## API REST Endpoints
-
-### Authentification
-| Méthode | Endpoint           | Description                | Accès   |
-|---------|--------------------|----------------------------|---------|
-| POST    | `/api/auth/login`  | Connexion (retourne token) | Public  |
-| POST    | `/api/auth/logout` | Déconnexion                | Authentifié |
-
-### Produits
-| Méthode | Endpoint              | Description                    | Accès         |
-|---------|-----------------------|--------------------------------|---------------|
-| GET     | `/api/products`       | Lister tous les produits       | Public        |
-| GET     | `/api/products/{id}`  | Détail d'un produit            | Public        |
-| POST    | `/api/products`       | Créer un produit               | MANAGER/ADMIN |
-| PUT     | `/api/products/{id}`  | Modifier un produit            | MANAGER/ADMIN |
-| DELETE  | `/api/products/{id}`  | Supprimer un produit           | MANAGER/ADMIN |
-
-### Catégories
-| Méthode | Endpoint                | Description                  | Accès         |
-|---------|-------------------------|------------------------------|---------------|
-| GET     | `/api/categories`       | Lister les catégories        | Public        |
-| POST    | `/api/categories`       | Créer une catégorie          | MANAGER/ADMIN |
-| DELETE  | `/api/categories/{id}`  | Supprimer une catégorie      | MANAGER/ADMIN |
-
-### Ventes
-| Méthode | Endpoint        | Description                | Accès           |
-|---------|-----------------|----------------------------|-----------------|
-| GET     | `/api/sales`    | Historique des ventes      | Authentifié     |
-| POST    | `/api/sales`    | Enregistrer une vente      | Authentifié     |
-
-### Stock
-| Méthode | Endpoint              | Description                    | Accès         |
-|---------|-----------------------|--------------------------------|---------------|
-| GET     | `/api/stock-movements`| Historique des mouvements      | Authentifié   |
-
-### Utilisateurs
-| Méthode | Endpoint            | Description                  | Accès     |
-|---------|---------------------|------------------------------|-----------|
-| GET     | `/api/users`        | Lister les utilisateurs      | ADMIN     |
-| POST    | `/api/users`        | Créer un utilisateur         | ADMIN     |
-| PUT     | `/api/users/{id}`   | Modifier un utilisateur      | ADMIN     |
-| DELETE  | `/api/users/{id}`   | Supprimer un utilisateur     | ADMIN     |
-
----
-
-## Sécurité et Contrôle d'Accès
-
-### Mécanisme d'authentification
-
-1. L'utilisateur se connecte via `POST /api/auth/login` avec ses identifiants.
-2. Le serveur génère un **token UUID** unique et le stocke en mémoire (session côté serveur).
-3. Le frontend stocke ce token dans `localStorage` et l'envoie automatiquement dans le header `Authorization: Bearer <token>` à chaque requête.
-4. Le `SecurityInterceptor` vérifie la validité du token et le rôle de l'utilisateur pour chaque endpoint protégé.
-
-### Routes publiques (sans authentification)
-- `POST /api/auth/login`
-- `GET /api/products` et `GET /api/categories` (catalogue client)
-
-### Matrice de contrôle d'accès (RBAC)
-
-| Ressource                | SELLER | MANAGER | ADMIN |
-|--------------------------|:------:|:-------:|:-----:|
-| Lecture catalogue        |   ✓    |    ✓    |   ✓   |
-| Modification catalogue   |   ✗    |    ✓    |   ✓   |
-| Gestion du stock         |   ✗    |    ✓    |   ✓   |
-| Caisse (ventes)          |   ✓    |    ✓    |   ✓   |
-| Historique des ventes    |   ✓    |    ✓    |   ✓   |
-| Gestion des utilisateurs |   ✗    |    ✗    |   ✓   |
-
----
-
-## Guide de Démarrage pour Débutants (Pas à Pas)
-
-Ce guide est destiné aux personnes qui découvrent le projet et veulent le faire fonctionner localement sans connaissances approfondies en Docker ou en programmation.
-
-### Étape 1 : Installer Docker Desktop
-Avant de commencer, vous devez installer **Docker Desktop** sur votre machine :
-1. Téléchargez-le pour votre système d'exploitation (Windows, macOS ou Linux) sur [docker.com](https://www.docker.com/products/docker-desktop/).
-2. Lancez l'application Docker Desktop et assurez-vous que le service Docker est actif (l'icône de baleine en bas à gauche de la fenêtre de Docker Desktop doit être verte).
-
-### Étape 2 : Récupérer le code du projet
-Ouvrez votre terminal (Terminal sous macOS/Linux ou Invite de commande/PowerShell sous Windows) et exécutez ces commandes :
-```bash
-# Télécharger le projet
-git clone https://github.com/ACHRAF-KHAIROUNI/vitalstock-smart-pharmacy-assistant.git
-
-# Se déplacer dans le répertoire du projet
-cd vitalstock-smart-pharmacy-assistant
-```
-
-### Étape 3 : Configurer les Variables Secrètes (Fichier `.env`)
-Certaines informations sensibles (comme la clé de l'assistant médical IA) ne sont pas stockées publiquement sur GitHub pour des raisons de sécurité.
-1. À la racine du dossier `vitalstock-smart-pharmacy-assistant`, créez une copie du fichier `.env.example` et renommez-la en `.env` :
-   * **Commande** : `cp .env.example .env` (ou faites un copier-coller classique via votre explorateur de fichiers).
-2. Ouvrez le fichier `.env` nouvellement créé avec un éditeur de texte (Bloc-notes, VS Code, etc.).
-3. Renseignez votre clé API Gemini personnelle sur la ligne correspondante :
-   ```env
-   GEMINI_API_KEY=votre_cle_api_ici
+### Étape 2 : Récupérer le Projet
+1. Ouvrez votre terminal (PowerShell sous Windows, Terminal sous macOS/Linux).
+2. Tapez la commande suivante :
+   ```bash
+   git clone https://github.com/ACHRAF-KHAIROUNI/vitalstock-smart-pharmacy-assistant.git
+   cd vitalstock-smart-pharmacy-assistant
    ```
 
-### Étape 4 : Lancer l'application
-Toujours dans votre terminal à la racine du projet, exécutez la commande suivante pour tout construire et démarrer :
+### Étape 3 : Créer le Fichier `.env`
+1. Faites une copie du fichier `.env.example` et nommez-la `.env` :
+   - Sous PowerShell / Bash : `cp .env.example .env`
+2. Ouvrez ce fichier `.env` avec le Bloc-notes ou VS Code.
+3. Remplacez la valeur de `GEMINI_API_KEY` par votre clé personnelle Google Gemini.
+
+### Étape 4 : Déployer en 1 Seule Ligne
+Dans votre terminal, lancez :
 ```bash
 docker-compose up --build -d
 ```
-* **Que se passe-t-il à ce moment ?**
-  1. Docker télécharge et prépare les environnements pour exécuter MySQL (Base de données) et Spring Boot (Backend + Frontend intégré).
-  2. Le serveur va automatiquement amorcer la base de données avec **tous les produits réels, catégories, ventes passées et comptes utilisateurs** configurés.
-  3. L'assistant médical IA est lié de manière sécurisée avec le modèle `gemini-3.1-flash-lite`.
-  4. Les images des boîtes de médicaments sont automatiquement initialisées et rendues disponibles sur la vitrine.
+Docker va automatiquement :
+- Initialiser la base de données MySQL 8 avec toutes les tables nécessaires.
+- Insérer le jeu de données initial (catégories, médicaments avec photos, historique des ventes).
+- Compiler le backend Spring Boot et servir l'interface React 19.
 
-### Étape 5 : Accéder à l'application
-Une fois la construction terminée (compter 1 à 2 minutes lors de la première exécution) :
-* Ouvrez votre navigateur internet et accédez à : **[http://localhost:8080](http://localhost:8080)**
-* Pour vous connecter à l'espace de caisse ou de gestion (lien "Accès Portail Personnel" tout en bas de la page) :
-  * **Identifiant** : `admin` | **Mot de passe** : `admin` (ou `manager`/`manager`, `vendeur`/`vendeur`).
+### Étape 5 : Connexion et Comptes de Démonstration
 
----
+Accédez à **[http://localhost:8080](http://localhost:8080)**.
+Pour vous connecter aux modules internes (Caisse, Stocks, Admin), cliquez sur **"Accès Portail Personnel"** au bas de la page :
 
-## Auteur & Portefeuille
-
-Développé par **Achraf Khairouni**. Retrouvez mes réalisations et mon parcours professionnel sur mes portefeuilles :
-* 🌐 [achraf.khairouni.info](https://achraf.khairouni.info/)
-* 🌐 [achraf.khairouni.com](https://achraf.khairouni.com/)
+| Rôle | Nom d'utilisateur | Mot de passe | Accès disponible |
+|---|---|---|---|
+| **Administrateur** | `admin` | `admin` | Accès absolu à tous les modules |
+| **Manager** | `manager` | `manager` | Catalogue, Stocks, Alertes, Caisse, Stats |
+| **Vendeur** | `vendeur` | `vendeur` | Caisse de vente & Historique |
 
 ---
 
-## Licence
+## ⚙️ Variables d'Environnement
 
-Projet académique — Usage éducatif uniquement.
+Le fichier `.env` à la racine centralise la configuration des services :
+
+| Variable | Description | Valeur par défaut |
+|---|---|---|
+| `MYSQL_ROOT_PASSWORD` | Mot de passe administrateur MySQL | `rootpassword` |
+| `MYSQL_DATABASE` | Nom de la base de données | `pharmacy_db` |
+| `MYSQL_USER` | Utilisateur applicatif MySQL | `pharmacy_user` |
+| `MYSQL_PASSWORD` | Mot de passe de l'utilisateur MySQL | `pharmacy_password` |
+| `SPRING_DATASOURCE_URL` | Chaîne de connexion JDBC | `jdbc:mysql://pharmacy-db:3306/pharmacy_db` |
+| `SPRING_DATASOURCE_USERNAME` | Nom d'utilisateur JDBC | `pharmacy_user` |
+| `SPRING_DATASOURCE_PASSWORD` | Mot de passe JDBC | `pharmacy_password` |
+| `SPRING_JPA_HIBERNATE_DDL_AUTO`| Comportement Hibernate DDL | `update` |
+| `CORS_ALLOWED_ORIGINS` | Domaines autorisés pour les requêtes CORS | `*` |
+| `GEMINI_API_KEY` | Clé d'API secrète Google Gemini | *(Requis)* |
+| `GEMINI_MODEL` | Modèle d'intelligence artificielle | `gemini-3.1-flash-lite` |
+
+---
+
+## 📁 Structure du Projet
+
+```
+vitalstock-smart-pharmacy-assistant/
+├── docker-compose.yml              # Configuration d'orchestration Docker
+├── .env.example                    # Modèle des variables d'environnement
+├── .gitignore                      # Règles d'exclusion Git
+├── main.png                        # Image de présentation principale du système
+├── README.md                       # Documentation officielle complète
+│
+├── pharmacy_backend/               # Service Backend Spring Boot 3.3
+│   ├── Dockerfile                  # Construction multi-stage du conteneur
+│   ├── pom.xml                     # Dépendances Maven (Java 21, JPA, Validation)
+│   ├── init_uploads/images/        # Catalogue d'images de médicaments par défaut
+│   └── src/main/
+│       ├── java/com/pharmacy/management/
+│       │   ├── ManagementApplication.java    # Classe principale d'amorçage
+│       │   ├── config/                       # CORS, Session, Sécurité & DataLoader
+│       │   ├── controller/                   # Endpoints REST (Auth, Chat, Products, Sales...)
+│       │   ├── model/                        # Entités JPA (Product, Category, Sale, User...)
+│       │   ├── repository/                   # Repositories Spring Data JPA
+│       │   ├── service/                      # Logique métier & manipulation de fichiers
+│       │   └── exception/                    # Gestion centralisée des erreurs HTTP
+│       └── resources/
+│           ├── application.properties        # Propriétés de configuration Spring Boot
+│           └── static/                       # Bundle de production du frontend React
+│
+└── pharmacy_frontend/              # Application Client React 19 + TypeScript
+    ├── package.json                # Dépendances Node.js (React 19, Lucide, Tailwind 4)
+    ├── vite.config.ts              # Configuration du bundler Vite
+    └── src/
+        ├── App.tsx                 # Composant racine, routage et gestion d'état
+        ├── components/             # Composants d'interface (Caisse, IA, Dashboard...)
+        │   ├── LandingPage.tsx     # Vitrine publique pour les patients
+        │   ├── MedicalAI.tsx       # Assistant conversationnel médical
+        │   ├── SalesView.tsx       # Caisse enregistreuse & panier de vente
+        │   ├── InvoicePrint.tsx    # Génération et impression du reçu de caisse
+        │   ├── InventoryView.tsx   # Gestion des stocks et réapprovisionnements
+        │   ├── CatalogView.tsx     # Gestion du catalogue de produits
+        │   ├── StatsView.tsx       # Métriques et tableau de bord décisionnel
+        │   ├── SalesHistory.tsx    # Historique et audit des ventes
+        │   ├── StockMovementsLog.tsx # Journal de traçabilité des mouvements
+        │   └── UserManagement.tsx  # Administration des comptes et rôles
+        └── services/
+            └── api.ts              # Client Axios centralisé et intercepteurs
+```
+
+---
+
+## 👨‍💻 Auteur & Contact
+
+Développé par **Achraf Khairouni**.
+
+- 💼 **Portefeuille Professionnel** : [achraf.khairouni.info](https://achraf.khairouni.info/)
+- 🌐 **Site Web & Réalisations** : [achraf.khairouni.com](https://achraf.khairouni.com/)
+- 🐙 **Profil GitHub** : [@ACHRAF-KHAIROUNI](https://github.com/ACHRAF-KHAIROUNI)
+- 📺 **Chaîne & Démonstration Vidéo** : [Visionner sur YouTube](https://youtu.be/ck6D08WXZIU)
+
+---
+
+## 📄 Licence
+
+Ce projet est réalisé dans un cadre académique et professionnel à des fins éducatives et de démonstration technique.
+Tous droits réservés © 2026 Achraf Khairouni.
